@@ -24,7 +24,7 @@ data/map-tiles/
 *.mov
 
 # Logs temporales de Ultralytics / experimentos
-runs/
+/runs/
 wandb/
 *.log
 .DS_Store

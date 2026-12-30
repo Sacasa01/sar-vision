@@ -1,0 +1,70 @@
+{
+  "runId": "2026-12-30T11-41-52Z_exp1c_ft_yolo11s_ff1280_val_val",
+  "experimentName": "exp1c_ft_yolo11s_ff1280_val",
+  "timestampUtc": "2026-12-30T11-41-52Z",
+  "gitCommit": "uncommitted",
+  "seed": 42,
+  "split": "val",
+  "modelName": "yolo11s-heridal-tiles640-best.pt",
+  "detectorMode": "full",
+  "imgSize": 1280,
+  "tileSize": null,
+  "tileOverlap": null,
+  "postprocessType": "YOLO-NMS",
+  "confThreshold": 0.1,
+  "iouThreshold": 0.5,
+  "hardwareGpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "pythonVersion": "3.12.13",
+  "torchVersion": "2.6.0+cu124",
+  "ultralyticsVersion": "8.4.265",
+  "sahiVersion": "0.20.1",
+  "numImages": 362,
+  "numPositiveImages": 186,
+  "numEmptyImages": 176,
+  "numGroundTruthBoxes": 384,
+  "precision": 0.456,
+  "recall": 0.4453125,
+  "f1Score": 0.4505928853754941,
+  "map50": 0.29572294681244105,
+  "map50_95": 0.1313209514775845,
+  "falsePositivesPerImage": 0.56353591160221,
+  "avgFps": 37.93176526011239,
+  "meanTotalMs": 26.363128452963462,
+  "peakVramMb": 194.76953125,
+  "recallByScalePx": {
+    "<15px": 0.0,
+    "15-25px": 0.0,
+    "25-40px": 0.0,
+    ">40px": 0.4596774193548387
+  },
+  "bootstrapCi95": {
+    "precision": {
+      "mean": 0.45729994003643115,
+      "ciLow": 0.38886054421768707,
+      "ciHigh": 0.5295842968257305
+    },
+    "recall": {
+      "mean": 0.44486594318568173,
+      "ciLow": 0.39398331964650307,
+      "ciHigh": 0.5041806537628265
+    },
+    "f1Score": {
+      "mean": 0.45024923671385353,
+      "ciLow": 0.3984247965624623,
+      "ciHigh": 0.5
+    },
+    "falsePositivesPerImage": {
+      "mean": 0.5627513812154695,
+      "ciLow": 0.44751381215469616,
+      "ciHigh": 0.6850828729281768
+    }
+  },
+  "meanTiming": {
+    "ioDecodeMs": 0.0,
+    "slicingMs": 0.0,
+    "gpuForwardMs": 26.363128452963462,
+    "nmsMergeMs": 0.0,
+    "totalMs": 26.363128452963462
+  },
+  "notes": "Fine-tuned HERIDAL YOLOv11s FF-1280 threshold calibration on val"
+}

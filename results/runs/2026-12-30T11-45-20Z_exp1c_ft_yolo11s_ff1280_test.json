@@ -1,0 +1,70 @@
+{
+  "runId": "2026-12-30T11-45-20Z_exp1c_ft_yolo11s_ff1280_test",
+  "experimentName": "exp1c_ft_yolo11s_ff1280",
+  "timestampUtc": "2026-12-30T11-45-20Z",
+  "gitCommit": "uncommitted",
+  "seed": 42,
+  "split": "test",
+  "modelName": "yolo11s-heridal-tiles640-best.pt",
+  "detectorMode": "full",
+  "imgSize": 1280,
+  "tileSize": null,
+  "tileOverlap": null,
+  "postprocessType": "YOLO-NMS",
+  "confThreshold": 0.1,
+  "iouThreshold": 0.5,
+  "hardwareGpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "pythonVersion": "3.12.13",
+  "torchVersion": "2.6.0+cu124",
+  "ultralyticsVersion": "8.4.265",
+  "sahiVersion": "0.20.1",
+  "numImages": 101,
+  "numPositiveImages": 101,
+  "numEmptyImages": 0,
+  "numGroundTruthBoxes": 337,
+  "precision": 0.6244343891402715,
+  "recall": 0.4094955489614243,
+  "f1Score": 0.49462365591397855,
+  "map50": 0.3441100573832606,
+  "map50_95": 0.15252887271699828,
+  "falsePositivesPerImage": 0.8217821782178217,
+  "avgFps": 23.617369063598076,
+  "meanTotalMs": 42.34171881326613,
+  "peakVramMb": 194.76953125,
+  "recallByScalePx": {
+    "<15px": 0.0,
+    "15-25px": 0.0,
+    "25-40px": 0.08333333333333333,
+    ">40px": 0.4485049833887043
+  },
+  "bootstrapCi95": {
+    "precision": {
+      "mean": 0.6245189651984165,
+      "ciLow": 0.5444865435840911,
+      "ciHigh": 0.7023683387214517
+    },
+    "recall": {
+      "mean": 0.40894233896297955,
+      "ciLow": 0.3247459319886972,
+      "ciHigh": 0.4880119652162368
+    },
+    "f1Score": {
+      "mean": 0.49319294011498427,
+      "ciLow": 0.41702672090980536,
+      "ciHigh": 0.5656789523524721
+    },
+    "falsePositivesPerImage": {
+      "mean": 0.8208415841584159,
+      "ciLow": 0.5742574257425742,
+      "ciHigh": 1.108910891089109
+    }
+  },
+  "meanTiming": {
+    "ioDecodeMs": 0.0,
+    "slicingMs": 0.0,
+    "gpuForwardMs": 42.34171881326613,
+    "nmsMergeMs": 0.0,
+    "totalMs": 42.34171881326613
+  },
+  "notes": "Fine-tuned HERIDAL YOLOv11s FF-1280 evaluated on official HERIDAL test with val-calibrated conf"
+}

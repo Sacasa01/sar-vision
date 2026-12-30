@@ -1,0 +1,70 @@
+{
+  "runId": "2026-12-30T10-12-57Z_exp2a_coco_yolo11s_sahi640_test",
+  "experimentName": "exp2a_coco_yolo11s_sahi640",
+  "timestampUtc": "2026-12-30T10-12-57Z",
+  "gitCommit": "uncommitted",
+  "seed": 42,
+  "split": "test",
+  "modelName": "yolo11s.pt",
+  "detectorMode": "sahi",
+  "imgSize": 640,
+  "tileSize": 640,
+  "tileOverlap": 0.2,
+  "postprocessType": "GreedyNMM-IOS",
+  "confThreshold": 0.25,
+  "iouThreshold": 0.5,
+  "hardwareGpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "pythonVersion": "3.12.13",
+  "torchVersion": "2.6.0+cu124",
+  "ultralyticsVersion": "8.4.265",
+  "sahiVersion": "0.20.1",
+  "numImages": 101,
+  "numPositiveImages": 101,
+  "numEmptyImages": 0,
+  "numGroundTruthBoxes": 337,
+  "precision": 0.6274509803921569,
+  "recall": 0.18991097922848665,
+  "f1Score": 0.29157175398633256,
+  "map50": 0.24583625810340612,
+  "map50_95": 0.14845895321630148,
+  "falsePositivesPerImage": 0.37623762376237624,
+  "avgFps": 1.3909506269840364,
+  "meanTotalMs": 718.9327792089034,
+  "peakVramMb": 548.62158203125,
+  "recallByScalePx": {
+    "<15px": 0.0,
+    "15-25px": 0.0,
+    "25-40px": 0.1388888888888889,
+    ">40px": 0.19601328903654486
+  },
+  "bootstrapCi95": {
+    "precision": {
+      "mean": 0.6303912260647252,
+      "ciLow": 0.5410889013139503,
+      "ciHigh": 0.726027397260274
+    },
+    "recall": {
+      "mean": 0.19010144455777284,
+      "ciLow": 0.13437479812661499,
+      "ciHigh": 0.25231377551020406
+    },
+    "f1Score": {
+      "mean": 0.2909670592124579,
+      "ciLow": 0.2171066400929729,
+      "ciHigh": 0.36407245093011326
+    },
+    "falsePositivesPerImage": {
+      "mean": 0.3735841584158417,
+      "ciLow": 0.21782178217821782,
+      "ciHigh": 0.5544554455445545
+    }
+  },
+  "meanTiming": {
+    "ioDecodeMs": 0.0,
+    "slicingMs": 0.15088415887358939,
+    "gpuForwardMs": 718.7164445541105,
+    "nmsMergeMs": 0.0654504959192588,
+    "totalMs": 718.9327792089034
+  },
+  "notes": "Zero-shot COCO SAHI 640 on official HERIDAL test (101 native 4000x3000 images)"
+}

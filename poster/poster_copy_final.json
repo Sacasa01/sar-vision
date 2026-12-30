@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "document": "SAR-VISION A1 Landscape Poster FINAL Copy",
+    "language": "en-GB",
+    "status": "final_real_data",
+    "word_count_scope": "All visible poster body copy excluding section_6_references.items and section_6_references.genai_declaration"
+  },
+  "header": {
+    "title": "SAR-VISION: Small-Target Person Detection for Aerial Search and Rescue",
+    "subtitle": "Open-source tiled inference (SAHI), soft colour weighting, and offline GPS mapping for consumer drones.",
+    "meta_line": "Santiago Castro Salt  |  Supervisor: Victor Deutsch  |  BSc (Hons) Computer Science  |  MSMK · Canterbury Christ Church University",
+    "badge": "HERIDAL TEST (n=101)"
+  },
+  "section_1_problem": {
+    "heading": "1. PROBLEM STATEMENT",
+    "bullets": [
+      "In HERIDAL 4000×3000 drone frames, targets have a 61 px median (8% ≤ 40 px), shrinking to ~10 px at 640×480.",
+      "Standard downsampling destroys small-target cues, while manual screening causes rapid operator fatigue.",
+      "Commercial rescue tools carry costly licences or closed thermal hardware beyond volunteer budgets."
+    ],
+    "rq_box": {
+      "rq_label": "Research Question",
+      "rq": "Can offline tiled detection with soft colour weighting raise small-target recall on a laptop GPU?",
+      "hypothesis_label": "Hypothesis",
+      "hypothesis": "SAHI slicing plus HSV/Lab confidence weighting raises recall over full-frame YOLOv11 (Jocher and Qiu, 2024) and cuts terrain false alarms."
+    }
+  },
+  "section_2_prior_work": {
+    "heading": "2. WHAT HAVE OTHERS DONE BEFORE?",
+    "intro": "Prior work splits between colour scanners, closed suites, and isolated HERIDAL scripts (Božić-Štulić et al., 2019).",
+    "columns": ["System", "Shape", "Tiling", "Colour", "Offline", "Licence"],
+    "rows": [
+      ["YOLO Full-Frame", "✓", "✗", "✗", "✗", "Open"],
+      ["Loc8 (USRI, 2024)", "✗", "Pixel", "Hard", "✓", "Paid"],
+      ["DroneFinder (ES)", "IR+RF", "~", "?", "HQ", "Closed"],
+      ["Accenture/AIR", "✓", "Partial", "✗", "✗", "Open"],
+      ["SAR-VISION (Ours)", "YOLOv11", "SAHI", "HSV/Lab", "GPS+GPX", "AGPL-3.0"]
+    ],
+    "highlight_row_index": 4,
+    "table_caption": "Table 1: System comparison (✓ yes, ✗ no, ~ partial, ? undisclosed).",
+    "gap_note": "Gap: SAR-VISION combines SAHI tiling, non-destructive HSV/Lab weighting, and an offline GPS map."
+  },
+  "section_3_methods": {
+    "heading": "3. METHODS",
+    "steps": [
+      {
+        "step_num": 1,
+        "title": "HERIDAL Clean Split",
+        "detail": "SHA-256 audit removed 65 duplicate test frames from Zenodo train; flight-grouped val split.",
+        "icon_key": "split"
+      },
+      {
+        "step_num": 2,
+        "title": "SAHI + YOLOv11",
+        "detail": "Slicing Aided Hyper Inference (Akyon et al., 2022): 640×640 tiles, 20% overlap, YOLOv11s, GreedyNMM.",
+        "icon_key": "sahi"
+      },
+      {
+        "step_num": 3,
+        "title": "HSV/Lab Bonus",
+        "detail": "Shadow-tolerant Lab angle boosts target colours while preserving dark-clothed victims.",
+        "icon_key": "color"
+      },
+      {
+        "step_num": 4,
+        "title": "Edge & Offline Map",
+        "detail": "Planned FP16/ONNX export with EXIF/SRT GPS telemetry in local Streamlit and GPX output.",
+        "icon_key": "map"
+      }
+    ]
+  },
+  "key_takeaways": {
+    "heading": "KEY TAKEAWAYS",
+    "items": [
+      {
+        "icon_key": "kpi_pixels",
+        "text": "25-40 px target recall jumps from 8.3% (FF-1280) to 58.3% (SAHI)."
+      },
+      {
+        "icon_key": "kpi_recall",
+        "text": "Zero-shot COCO scores 5.3% recall; domain fine-tuning is essential."
+      },
+      {
+        "icon_key": "kpi_offline",
+        "text": "FP32 SAHI runs at 2.50 FPS (507 MB VRAM) on a laptop GPU."
+      }
+    ]
+  },
+  "section_4_results": {
+    "heading": "4. RESULTS SO FAR",
+    "status_pill": "VERIFIED HERIDAL TEST · n=101 · ZERO LEAKAGE",
+    "kpi_cards": [
+      {
+        "value": "+32.4 pp",
+        "label": "Recall vs FF-1280",
+        "note": "73.3% vs 40.9%"
+      },
+      {
+        "value": "73.5%",
+        "label": "mAP@50 (SAHI-640)",
+        "note": "vs 34.4% FF-1280"
+      },
+      {
+        "value": "2.50 FPS",
+        "label": "RTX 4050 (507 MB)",
+        "note": "0.74 FP/img · FP32"
+      }
+    ],
+    "benchmark_real_data": {
+      "is_illustrative": false,
+      "split": "official_heridal_test_101",
+      "metrics": ["Precision", "Recall", "F1-Score", "mAP@50"],
+      "series": [
+        {
+          "name": "COCO FF-640",
+          "values": [75.0, 5.3, 10.0, 7.0]
+        },
+        {
+          "name": "FT FF-1280",
+          "values": [62.4, 40.9, 49.5, 34.4]
+        },
+        {
+          "name": "FT + SAHI-640",
+          "values": [76.7, 73.3, 75.0, 73.5]
+        }
+      ]
+    },
+    "fig1_caption": "Figure 1: Official HERIDAL test metrics with 95% bootstrap CIs (n=101, 337 persons; conf tuned on val).",
+    "fig2_caption": "Figure 2: Real HERIDAL test frame (test_TRS_0002.jpg): 43 px hiker missed at FF-1280, hit at 0.92 by SAHI.",
+    "footnote": "SHA-256 clean split (65 Zenodo train duplicates removed). Colour bonus & FP16/ONNX scheduled next."
+  },
+  "section_5_where_next": {
+    "heading": "5. WHERE NEXT?",
+    "milestones": [
+      {
+        "period": "Jan-Feb 2027",
+        "title": "Chromatic & Edge",
+        "detail": "Dual Recall vs FPR curves; FP16 and ONNX runs."
+      },
+      {
+        "period": "Feb-Mar 2027",
+        "title": "Offline Map UI",
+        "detail": "Streamlit, cached Leaflet tiles, DJI GPS, GPX export."
+      },
+      {
+        "period": "Mar-Apr 2027",
+        "title": "Ethics & Trials",
+        "detail": "CCCU ethics, A1/A3 flights (EASA, 2024), VAPEPA video."
+      },
+      {
+        "period": "May 2027",
+        "title": "Final Thesis",
+        "detail": "Full ablation study and submission (5 May 2027)."
+      }
+    ]
+  },
+  "section_6_references": {
+    "heading": "6. REFERENCES",
+    "items": [
+      "Akyon, F.C., Altinuc, S.O. and Temizel, A. (2022) 'Slicing Aided Hyper Inference and Fine-Tuning for Small Object Detection', 2022 IEEE International Conference on Image Processing (ICIP), Bordeaux, pp. 966-970.",
+      "Božić-Štulić, D., Marušić, Ž. and Gotovac, S. (2019) 'Deep Learning Approach in Aerial Imagery for Supporting Land Search and Rescue Missions', International Journal of Computer Vision, 127(9), pp. 1256-1278.",
+      "EASA (2024) Easy Access Rules for Unmanned Aircraft Systems (Regulations (EU) 2019/947 and 2019/945). Cologne: European Union Aviation Safety Agency.",
+      "Jocher, G. and Qiu, J. (2024) Ultralytics YOLO11 (Version 11.0.0) [Computer software]. Available at: https://github.com/ultralytics/ultralytics (Accessed: 28 December 2026).",
+      "USRI (2024) Loc8 Image Scanning Software for Search and Rescue. Available at: https://usri.ca (Accessed: 28 December 2026)."
+    ],
+    "genai_declaration": "GenAI Declaration: I acknowledge the use of outputs from Google Gemini in the preparation, planning, and proofreading of this poster. [AIAS Level 2]"
+  },
+  "qr_block": {
+    "label": "SCAN FOR REPO & DEMO",
+    "sublabel": "github.com/santiagocsdev/sar-vision (placeholder)",
+    "url": "https://github.com/santiagocsdev/sar-vision"
+  }
+}

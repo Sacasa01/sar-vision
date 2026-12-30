@@ -1,0 +1,31 @@
+# Entorno virtual y caches locales
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Datos pesados y pesos (almacenados fuera de OneDrive)
+data/raw/
+data/processed/
+data/field-footage/
+data/vapepa-videos/
+data/weights/
+data/map-tiles/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.zip
+*.mp4
+*.mov
+
+# Logs temporales de Ultralytics / experimentos
+runs/
+wandb/
+*.log
+.DS_Store
+Thumbs.db

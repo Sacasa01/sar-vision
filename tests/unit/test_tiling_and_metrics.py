@@ -6,7 +6,12 @@ import numpy as np
 import pytest
 
 from sar_vision.common.schemas import BoundingBox
-from sar_vision.data.tiling import buildTileGrid, clipBoxesForTile, greedyNmmMerge
+from sar_vision.data.tiling import (
+    buildTileGrid,
+    clipBoxesForTile,
+    greedyNmmMerge,
+    weightedBoxesFusion,
+)
 from sar_vision.data.voc_parser import boxToYoloLine, yoloLineToBox
 from sar_vision.evaluation.metrics import (
     ImageEvalSample,
@@ -53,6 +58,29 @@ def test_seam_boundary_box_merging() -> None:
     assert seamBox.x1 == 628.0 and seamBox.x2 == 654.0
     assert seamBox.y1 == 1000.0 and seamBox.y2 == 1032.0
     assert seamScore == pytest.approx(0.82)
+
+
+@pytest.mark.unit
+def test_weighted_boxes_fusion_averaging_and_consensus() -> None:
+    """T-UNI-09: WBF averages overlapping tile coordinates and boosts multi-tile consensus."""
+    boxA = BoundingBox(x1=100.0, y1=200.0, x2=160.0, y2=260.0)
+    boxB = BoundingBox(x1=106.0, y1=204.0, x2=166.0, y2=264.0)
+    soloBox = BoundingBox(x1=900.0, y1=900.0, x2=950.0, y2=950.0)
+
+    fused = weightedBoxesFusion(
+        [(boxA, 0.80), (boxB, 0.40), (soloBox, 0.70)],
+        matchThreshold=0.50,
+        metric="IOS",
+        consensusBoost=0.08,
+    )
+    assert len(fused) == 2
+    wbfBox, wbfScore = fused[0]
+    # Coordenadas ponderadas: (100*0.8 + 106*0.4) / 1.2 = 102.0 (evita inflar como min/max)
+    assert wbfBox.x1 == pytest.approx(102.0, abs=0.05)
+    assert wbfBox.x2 == pytest.approx(162.0, abs=0.05)
+    assert wbfScore > 0.80 and wbfScore <= 1.0
+    # Una detección sin consenso mantiene intacta su puntuación original
+    assert fused[1][1] == pytest.approx(0.70)
 
 
 @pytest.mark.unit

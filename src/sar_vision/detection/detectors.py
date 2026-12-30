@@ -9,7 +9,7 @@ from typing import Protocol
 import numpy as np
 
 from sar_vision.common.schemas import BoundingBox, DetectionCandidate, TimingBreakdown
-from sar_vision.data.tiling import buildTileGrid, greedyNmmMerge
+from sar_vision.data.tiling import buildTileGrid, greedyNmmMerge, weightedBoxesFusion
 
 
 class PersonDetector(Protocol):
@@ -111,6 +111,7 @@ class SahiTiledYoloDetector:
         overlapRatio: float = 0.25,
         batchSize: int = 8,
         device: str = "cuda:0",
+        mergeMethod: str = "GREEDY_NMM",
         mergeMetric: str = "IOS",
         mergeThreshold: float = 0.50,
         tileNmsIou: float = 0.50,
@@ -124,6 +125,7 @@ class SahiTiledYoloDetector:
         self.overlapRatio = overlapRatio
         self.batchSize = max(1, batchSize)
         self.device = device
+        self.mergeMethod = mergeMethod.upper()
         self.mergeMetric = mergeMetric
         self.mergeThreshold = mergeThreshold
         self.tileNmsIou = tileNmsIou
@@ -183,11 +185,18 @@ class SahiTiledYoloDetector:
         gpuForwardMs = (time.perf_counter() - tFwdStart) * 1000.0
 
         tMergeStart = time.perf_counter()
-        mergedItems = greedyNmmMerge(
-            rawItems,
-            matchThreshold=self.mergeThreshold,
-            metric=self.mergeMetric,
-        )
+        if self.mergeMethod == "WBF":
+            mergedItems = weightedBoxesFusion(
+                rawItems,
+                matchThreshold=self.mergeThreshold,
+                metric=self.mergeMetric,
+            )
+        else:
+            mergedItems = greedyNmmMerge(
+                rawItems,
+                matchThreshold=self.mergeThreshold,
+                metric=self.mergeMetric,
+            )
         nmsMergeMs = (time.perf_counter() - tMergeStart) * 1000.0
 
         candidates = [

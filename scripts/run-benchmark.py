@@ -58,6 +58,7 @@ def main() -> None:
     parser.add_argument("--tile-size", type=int, default=640)
     parser.add_argument("--overlap", type=float, default=0.25)
     parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--merge-method", choices=("GREEDY_NMM", "WBF"), default="GREEDY_NMM")
     parser.add_argument("--merge-metric", choices=("IOS", "IOU"), default="IOS")
     parser.add_argument("--merge-threshold", type=float, default=0.50)
     parser.add_argument("--conf", type=float, default=None, help="Fixed conf; if omitted, calibrated on val.")
@@ -94,6 +95,7 @@ def main() -> None:
             overlapRatio=args.overlap,
             batchSize=args.batch_size,
             device=args.device,
+            mergeMethod=args.merge_method,
             mergeMetric=args.merge_metric,
             mergeThreshold=args.merge_threshold,
             half=args.half,
@@ -169,7 +171,11 @@ def main() -> None:
         imgSize=args.imgsz,
         tileSize=args.tile_size if args.mode == "sahi" else None,
         tileOverlap=args.overlap if args.mode == "sahi" else None,
-        postprocessType=f"GreedyNMM-{args.merge_metric}" if args.mode == "sahi" else "YOLO-NMS",
+        postprocessType=(
+            f"{'WBF' if args.merge_method == 'WBF' else 'GreedyNMM'}-{args.merge_metric}"
+            if args.mode == "sahi"
+            else "YOLO-NMS"
+        ),
         confThreshold=chosenConf,
         iouThreshold=args.iou,
         hardwareGpu=gpuName,

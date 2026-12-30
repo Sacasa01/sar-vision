@@ -27,6 +27,7 @@ from sar_vision.data.splits import (
     assignGroupedTrainVal,
     checkSplitLeakage,
     extractFlightGroupKey,
+    loadManifest,
     saveManifest,
 )
 from sar_vision.data.tiling import buildTileGrid, clipBoxesForTile
@@ -221,7 +222,7 @@ def buildOutputs(
                 stats[f"tiles_{entry.split}_neg"] += 1
 
     writeYoloDatasetYaml(REPO_ROOT / "configs" / "dataset-heridal-full.yaml", fullDir)
-    writeYoloDatasetYaml(REPO_ROOT / "configs" / "dataset-heridal-tiles-640.yaml", tilesDir)
+    writeYoloDatasetYaml(REPO_ROOT / "configs" / f"dataset-heridal-tiles-{tileSize}.yaml", tilesDir)
     return dict(stats)
 
 
@@ -229,6 +230,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Prepare official HERIDAL dataset for SAR-VISION.")
     parser.add_argument("--skip-md5", action="store_true", help="Skip ZIP MD5 verification (not recommended).")
     parser.add_argument("--skip-tiles", action="store_true", help="Only build manifest and full-frame links.")
+    parser.add_argument(
+        "--tiles-only",
+        action="store_true",
+        help="Reuse existing frozen manifest and only export tiled train/val dataset for --tile-size.",
+    )
     parser.add_argument("--val-ratio", type=float, default=0.175)
     parser.add_argument("--tile-size", type=int, default=640)
     parser.add_argument("--tile-overlap", type=float, default=0.20)
@@ -241,8 +247,27 @@ def main() -> None:
     zipPath = Path(paths["raw_heridal_zip"])
     extractedDir = Path(paths["raw_heridal_dir"])
     fullDir = Path(paths["processed_full_dir"])
-    tilesDir = Path(paths["processed_tiles_dir"])
+    tilesBase = Path(paths["processed_tiles_dir"])
+    tilesDir = tilesBase if args.tile_size == 640 else tilesBase.parent / f"heridal-yolo-tiles-{args.tile_size}"
     manifestPath = REPO_ROOT / "configs" / "heridal-splits-manifest.json"
+
+    if args.tiles_only:
+        manifest = loadManifest(manifestPath)
+        stats = buildOutputs(
+            manifest=manifest,
+            extractedDir=extractedDir,
+            fullDir=fullDir,
+            tilesDir=tilesDir,
+            tileSize=args.tile_size,
+            tileOverlap=args.tile_overlap,
+            negToPosRatio=args.neg_pos_ratio,
+            seed=args.seed,
+        )
+        statsOut = REPO_ROOT / "results" / "tables" / f"heridal_export_stats_{args.tile_size}.json"
+        statsOut.write_text(json.dumps(stats, indent=2), encoding="utf-8")
+        print(f"[OK] Exported tiles ({args.tile_size}px, overlap={args.tile_overlap}) to {tilesDir}")
+        print(json.dumps(stats, indent=2))
+        return
 
     if not zipPath.exists():
         raise FileNotFoundError(f"Official HERIDAL zip not found at {zipPath}")

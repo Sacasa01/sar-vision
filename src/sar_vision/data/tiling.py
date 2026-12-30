@@ -158,3 +158,59 @@ def greedyNmmMerge(
         merged.append((curBox, bestScore))
 
     return merged
+
+
+def weightedBoxesFusion(
+    boxesWithScores: list[tuple[BoundingBox, float]],
+    matchThreshold: float = 0.50,
+    metric: str = "IOS",
+    consensusBoost: float = 0.08,
+) -> list[tuple[BoundingBox, float]]:
+    """Fuse overlapping multi-tile detections via confidence-weighted box averaging (WBF)."""
+    if not boxesWithScores:
+        return []
+
+    sortedItems = sorted(boxesWithScores, key=lambda item: item[1], reverse=True)
+    metricFn = computeBoxIoS if metric.upper() == "IOS" else computeBoxIoU
+
+    # Cada clúster guarda [(box, score), ...] y su caja fusionada ponderada actual
+    clusters: list[list[tuple[BoundingBox, float]]] = []
+    fusedBoxes: list[BoundingBox] = []
+
+    def _computeWeightedBox(members: list[tuple[BoundingBox, float]]) -> BoundingBox:
+        totalWeight = sum(max(1e-6, s) for _, s in members)
+        x1 = sum(b.x1 * max(1e-6, s) for b, s in members) / totalWeight
+        y1 = sum(b.y1 * max(1e-6, s) for b, s in members) / totalWeight
+        x2 = sum(b.x2 * max(1e-6, s) for b, s in members) / totalWeight
+        y2 = sum(b.y2 * max(1e-6, s) for b, s in members) / totalWeight
+        return BoundingBox(x1=x1, y1=y1, x2=x2, y2=y2)
+
+    for candBox, candScore in sortedItems:
+        bestIdx = -1
+        bestOverlap = matchThreshold
+        for idx, fused in enumerate(fusedBoxes):
+            ov = metricFn(fused, candBox)
+            if ov >= bestOverlap:
+                bestOverlap = ov
+                bestIdx = idx
+
+        if bestIdx == -1:
+            clusters.append([(candBox, candScore)])
+            fusedBoxes.append(candBox)
+        else:
+            clusters[bestIdx].append((candBox, candScore))
+            fusedBoxes[bestIdx] = _computeWeightedBox(clusters[bestIdx])
+
+    results: list[tuple[BoundingBox, float]] = []
+    for members, fused in zip(clusters, fusedBoxes):
+        maxScore = max(s for _, s in members)
+        if len(members) > 1 and consensusBoost > 0.0:
+            # Premia el consenso entre múltiples teselas solapadas sin superar 1.0
+            agreementFactor = 1.0 - (1.0 / len(members))
+            finalScore = min(1.0, maxScore + consensusBoost * (1.0 - maxScore) * agreementFactor)
+        else:
+            finalScore = maxScore
+        results.append((fused, finalScore))
+
+    results.sort(key=lambda item: item[1], reverse=True)
+    return results

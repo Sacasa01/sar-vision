@@ -1,0 +1,16 @@
+{
+  "full_test_images": 101,
+  "full_test_boxes": 337,
+  "full_train_images": 1156,
+  "full_train_boxes": 2370,
+  "tiles_train_total": 8095,
+  "tiles_train_pos": 2717,
+  "tiles_train_boxes": 4314,
+  "tiles_train_neg": 5378,
+  "full_val_images": 362,
+  "full_val_boxes": 384,
+  "tiles_val_total": 1993,
+  "tiles_val_neg": 1446,
+  "tiles_val_pos": 547,
+  "tiles_val_boxes": 713
+}

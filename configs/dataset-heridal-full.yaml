@@ -1,0 +1,7 @@
+path: C:/Users/barri/sar-vision-local/data/processed/heridal-yolo-full
+train: images/train
+val: images/val
+nc: 1
+names:
+- person
+test: images/test

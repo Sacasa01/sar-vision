@@ -1,0 +1,28 @@
+# Rutas locales fuera de OneDrive para evitar bloqueos y subidas masivas a la nube.
+# Se pueden sobreescribir con la variable de entorno SAR_VISION_DATA_DIR.
+local_root: "C:/Users/barri/sar-vision-local"
+data_dir: "C:/Users/barri/sar-vision-local/data"
+raw_heridal_zip: "C:/Users/barri/sar-vision-local/data/raw/heridal/heridal_keras_retinanet_voc.zip"
+raw_heridal_dir: "C:/Users/barri/sar-vision-local/data/raw/heridal/extracted"
+raw_air_demo_zip: "C:/Users/barri/sar-vision-local/data/raw/air-demo/test.zip"
+raw_air_demo_dir: "C:/Users/barri/sar-vision-local/data/raw/air-demo/extracted"
+processed_full_dir: "C:/Users/barri/sar-vision-local/data/processed/heridal-yolo-full"
+processed_tiles_dir: "C:/Users/barri/sar-vision-local/data/processed/heridal-yolo-tiles-640"
+weights_dir: "C:/Users/barri/sar-vision-local/data/weights"
+vapepa_videos_dir: "C:/Users/barri/sar-vision-local/data/vapepa-videos"
+map_tiles_dir: "C:/Users/barri/sar-vision-local/data/map-tiles"
+
+zenodo_sources:
+  heridal_voc:
+    record_id: "5662351"
+    doi: "10.5281/zenodo.5662351"
+    filename: "heridal_keras_retinanet_voc.zip"
+    url: "https://zenodo.org/records/5662351/files/heridal_keras_retinanet_voc.zip?download=1"
+    expected_md5: "c2b625ae986898a870b9d8a907aefe45"
+    expected_size_bytes: 8311738695
+  air_demo:
+    record_id: "5662638"
+    doi: "10.5281/zenodo.5662638"
+    filename: "test.zip"
+    url: "https://zenodo.org/records/5662638/files/test.zip?download=1"
+    expected_md5: "eb188e27d413bc2445247ef294d9a5fa"

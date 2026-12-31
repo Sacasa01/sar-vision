@@ -1,0 +1,70 @@
+{
+  "runId": "2026-12-30T20-04-02Z_exp2c_ft960_nadir_sahi960_nmm_fp16_val",
+  "experimentName": "exp2c_ft960_nadir_sahi960_nmm_fp16",
+  "timestampUtc": "2026-12-30T20-04-02Z",
+  "gitCommit": "e2447ff",
+  "seed": 42,
+  "split": "val",
+  "modelName": "yolo11s-heridal-tiles960-nadir-best.pt",
+  "detectorMode": "sahi",
+  "imgSize": 640,
+  "tileSize": 960,
+  "tileOverlap": 0.25,
+  "postprocessType": "GreedyNMM-IOS",
+  "confThreshold": 0.2,
+  "iouThreshold": 0.5,
+  "hardwareGpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "pythonVersion": "3.12.13",
+  "torchVersion": "2.6.0+cu124",
+  "ultralyticsVersion": "8.4.265",
+  "sahiVersion": "0.20.1",
+  "numImages": 362,
+  "numPositiveImages": 186,
+  "numEmptyImages": 176,
+  "numGroundTruthBoxes": 384,
+  "precision": 0.48625792811839325,
+  "recall": 0.5989583333333334,
+  "f1Score": 0.5367561260210034,
+  "map50": 0.4395360014678797,
+  "map50_95": 0.10016573435292872,
+  "falsePositivesPerImage": 0.6712707182320442,
+  "avgFps": 0.06300610571989054,
+  "meanTotalMs": 15871.477669890455,
+  "peakVramMb": 790.23779296875,
+  "recallByScalePx": {
+    "<15px": 0.0,
+    "15-25px": 0.0,
+    "25-40px": 0.4166666666666667,
+    ">40px": 0.6048387096774194
+  },
+  "bootstrapCi95": {
+    "precision": {
+      "mean": 0.48687804799998363,
+      "ciLow": 0.430879526977088,
+      "ciHigh": 0.5458585239651416
+    },
+    "recall": {
+      "mean": 0.5992004957095288,
+      "ciLow": 0.5546951163432355,
+      "ciHigh": 0.6457172619047619
+    },
+    "f1Score": {
+      "mean": 0.5368632064603699,
+      "ciLow": 0.4896954780970325,
+      "ciHigh": 0.5824578436382218
+    },
+    "falsePositivesPerImage": {
+      "mean": 0.6716519337016575,
+      "ciLow": 0.5718232044198895,
+      "ciHigh": 0.7955801104972375
+    }
+  },
+  "meanTiming": {
+    "ioDecodeMs": 0.0,
+    "slicingMs": 0.07068066308159093,
+    "gpuForwardMs": 15871.37665138144,
+    "nmsMergeMs": 0.03033784593266399,
+    "totalMs": 15871.477669890455
+  },
+  "notes": "P1+P2+P3 val calibration: 960px nadir + GreedyNMM + FP16 batch=12"
+}

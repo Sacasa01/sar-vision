@@ -1,0 +1,70 @@
+{
+  "runId": "2026-12-31T10-03-38Z_exp2e_ft640_sahi640_wbf_fp16_test",
+  "experimentName": "exp2e_ft640_sahi640_wbf_fp16",
+  "timestampUtc": "2026-12-31T10-03-38Z",
+  "gitCommit": "e2447ff",
+  "seed": 42,
+  "split": "test",
+  "modelName": "yolo11s-heridal-tiles640-best.pt",
+  "detectorMode": "sahi",
+  "imgSize": 640,
+  "tileSize": 640,
+  "tileOverlap": 0.25,
+  "postprocessType": "WBF-IOS",
+  "confThreshold": 0.35,
+  "iouThreshold": 0.5,
+  "hardwareGpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "pythonVersion": "3.12.13",
+  "torchVersion": "2.6.0+cu124",
+  "ultralyticsVersion": "8.4.265",
+  "sahiVersion": "0.20.1",
+  "numImages": 101,
+  "numPositiveImages": 101,
+  "numEmptyImages": 0,
+  "numGroundTruthBoxes": 337,
+  "precision": 0.7854984894259819,
+  "recall": 0.771513353115727,
+  "f1Score": 0.778443113772455,
+  "map50": 0.7677937856490202,
+  "map50_95": 0.40712873778796366,
+  "falsePositivesPerImage": 0.7029702970297029,
+  "avgFps": 3.4035647002352127,
+  "meanTotalMs": 293.80960495062493,
+  "peakVramMb": 389.025390625,
+  "recallByScalePx": {
+    "<15px": 0.0,
+    "15-25px": 0.0,
+    "25-40px": 0.6388888888888888,
+    ">40px": 0.7873754152823921
+  },
+  "bootstrapCi95": {
+    "precision": {
+      "mean": 0.7844904069329336,
+      "ciLow": 0.7357122331691298,
+      "ciHigh": 0.8302583818893877
+    },
+    "recall": {
+      "mean": 0.7722270451974423,
+      "ciLow": 0.7133637857021091,
+      "ciHigh": 0.8328101665135966
+    },
+    "f1Score": {
+      "mean": 0.7779167159049564,
+      "ciLow": 0.7343815965381366,
+      "ciHigh": 0.8173935397339891
+    },
+    "falsePositivesPerImage": {
+      "mean": 0.7055544554455446,
+      "ciLow": 0.5346534653465347,
+      "ciHigh": 0.8814356435643562
+    }
+  },
+  "meanTiming": {
+    "ioDecodeMs": 0.0,
+    "slicingMs": 0.1263277222503825,
+    "gpuForwardMs": 293.5521554468098,
+    "nmsMergeMs": 0.13112178156475104,
+    "totalMs": 293.80960495062493
+  },
+  "notes": "P2+P3 on clean 640 model: WBF + FP16 batch=16"
+}

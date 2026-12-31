@@ -33,9 +33,9 @@ def main() -> None:
     projectDir = Path(args.project_dir) if args.project_dir else Path(paths["local_root"]) / "training-runs"
     projectDir.mkdir(parents=True, exist_ok=True)
 
-    # Preset cenital (P1): activa equivariancia rotacional para fotografía UAV a -90 grados
+    # Preset cenital (P1): simetrías ortogonales exactas (sin degrees>0 para evitar inflado AABB)
     flipud = args.flipud if args.flipud is not None else (0.5 if args.preset == "nadir" else 0.0)
-    degrees = args.degrees if args.degrees is not None else (180.0 if args.preset == "nadir" else 0.0)
+    degrees = args.degrees if args.degrees is not None else 0.0
     copyPaste = args.copy_paste if args.copy_paste is not None else (0.15 if args.preset == "nadir" else 0.0)
 
     from ultralytics import YOLO

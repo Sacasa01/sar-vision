@@ -1,0 +1,70 @@
+{
+  "runId": "2026-12-30T20-06-31Z_exp2d_ft960_nadir_sahi960_wbf_fp16_val",
+  "experimentName": "exp2d_ft960_nadir_sahi960_wbf_fp16",
+  "timestampUtc": "2026-12-30T20-06-31Z",
+  "gitCommit": "e2447ff",
+  "seed": 42,
+  "split": "val",
+  "modelName": "yolo11s-heridal-tiles960-nadir-best.pt",
+  "detectorMode": "sahi",
+  "imgSize": 640,
+  "tileSize": 960,
+  "tileOverlap": 0.25,
+  "postprocessType": "WBF-IOS",
+  "confThreshold": 0.2,
+  "iouThreshold": 0.5,
+  "hardwareGpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "pythonVersion": "3.12.13",
+  "torchVersion": "2.6.0+cu124",
+  "ultralyticsVersion": "8.4.265",
+  "sahiVersion": "0.20.1",
+  "numImages": 362,
+  "numPositiveImages": 186,
+  "numEmptyImages": 176,
+  "numGroundTruthBoxes": 384,
+  "precision": 0.4980237154150198,
+  "recall": 0.65625,
+  "f1Score": 0.5662921348314607,
+  "map50": 0.49354826901280424,
+  "map50_95": 0.11465757692797958,
+  "falsePositivesPerImage": 0.7016574585635359,
+  "avgFps": 3.4578926310303664,
+  "meanTotalMs": 289.1934790069016,
+  "peakVramMb": 790.23779296875,
+  "recallByScalePx": {
+    "<15px": 0.0,
+    "15-25px": 0.0,
+    "25-40px": 0.5,
+    ">40px": 0.6612903225806451
+  },
+  "bootstrapCi95": {
+    "precision": {
+      "mean": 0.4992421822688675,
+      "ciLow": 0.44234313654209684,
+      "ciHigh": 0.5571286804377986
+    },
+    "recall": {
+      "mean": 0.6572651721964257,
+      "ciLow": 0.6118490566037736,
+      "ciHigh": 0.7052341597796143
+    },
+    "f1Score": {
+      "mean": 0.5670916374629998,
+      "ciLow": 0.5192679481667997,
+      "ciHigh": 0.6136376179008629
+    },
+    "falsePositivesPerImage": {
+      "mean": 0.7010773480662983,
+      "ciLow": 0.5966850828729282,
+      "ciHigh": 0.8260359116022098
+    }
+  },
+  "meanTiming": {
+    "ioDecodeMs": 0.0,
+    "slicingMs": 0.078101381862109,
+    "gpuForwardMs": 289.0600513819462,
+    "nmsMergeMs": 0.055326243093268154,
+    "totalMs": 289.1934790069016
+  },
+  "notes": "P1+P2+P3 val calibration: 960px nadir + WBF + FP16 batch=12"
+}

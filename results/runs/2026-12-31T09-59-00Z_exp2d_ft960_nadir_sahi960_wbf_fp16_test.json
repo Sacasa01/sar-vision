@@ -1,0 +1,70 @@
+{
+  "runId": "2026-12-31T09-59-00Z_exp2d_ft960_nadir_sahi960_wbf_fp16_test",
+  "experimentName": "exp2d_ft960_nadir_sahi960_wbf_fp16",
+  "timestampUtc": "2026-12-31T09-59-00Z",
+  "gitCommit": "e2447ff",
+  "seed": 42,
+  "split": "test",
+  "modelName": "yolo11s-heridal-tiles960-nadir-best.pt",
+  "detectorMode": "sahi",
+  "imgSize": 640,
+  "tileSize": 960,
+  "tileOverlap": 0.25,
+  "postprocessType": "WBF-IOS",
+  "confThreshold": 0.2,
+  "iouThreshold": 0.5,
+  "hardwareGpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "pythonVersion": "3.12.13",
+  "torchVersion": "2.6.0+cu124",
+  "ultralyticsVersion": "8.4.265",
+  "sahiVersion": "0.20.1",
+  "numImages": 101,
+  "numPositiveImages": 101,
+  "numEmptyImages": 0,
+  "numGroundTruthBoxes": 337,
+  "precision": 0.5950155763239875,
+  "recall": 0.5667655786350149,
+  "f1Score": 0.580547112462006,
+  "map50": 0.4492143468066464,
+  "map50_95": 0.07863920125982203,
+  "falsePositivesPerImage": 1.2871287128712872,
+  "avgFps": 0.002025331290752673,
+  "meanTotalMs": 493746.3834019819,
+  "peakVramMb": 620.66552734375,
+  "recallByScalePx": {
+    "<15px": 0.0,
+    "15-25px": 0.0,
+    "25-40px": 0.3611111111111111,
+    ">40px": 0.5913621262458472
+  },
+  "bootstrapCi95": {
+    "precision": {
+      "mean": 0.5936618789941595,
+      "ciLow": 0.5348005291554264,
+      "ciHigh": 0.6525587798892883
+    },
+    "recall": {
+      "mean": 0.5667671488008635,
+      "ciLow": 0.5112486940468824,
+      "ciHigh": 0.6221187540558079
+    },
+    "f1Score": {
+      "mean": 0.5796771060324921,
+      "ciLow": 0.526820929747759,
+      "ciHigh": 0.6325514925041149
+    },
+    "falsePositivesPerImage": {
+      "mean": 1.2923663366336633,
+      "ciLow": 1.0495049504950495,
+      "ciHigh": 1.5747524752475244
+    }
+  },
+  "meanTiming": {
+    "ioDecodeMs": 0.0,
+    "slicingMs": 0.07899009880821893,
+    "gpuForwardMs": 493746.2176316844,
+    "nmsMergeMs": 0.08678019863995953,
+    "totalMs": 493746.3834019819
+  },
+  "notes": "P1+P2+P3 official test: 960px nadir + WBF + FP16 batch=12"
+}

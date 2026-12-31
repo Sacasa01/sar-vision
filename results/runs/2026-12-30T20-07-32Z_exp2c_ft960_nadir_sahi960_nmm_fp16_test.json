@@ -1,0 +1,70 @@
+{
+  "runId": "2026-12-30T20-07-32Z_exp2c_ft960_nadir_sahi960_nmm_fp16_test",
+  "experimentName": "exp2c_ft960_nadir_sahi960_nmm_fp16",
+  "timestampUtc": "2026-12-30T20-07-32Z",
+  "gitCommit": "e2447ff",
+  "seed": 42,
+  "split": "test",
+  "modelName": "yolo11s-heridal-tiles960-nadir-best.pt",
+  "detectorMode": "sahi",
+  "imgSize": 640,
+  "tileSize": 960,
+  "tileOverlap": 0.25,
+  "postprocessType": "GreedyNMM-IOS",
+  "confThreshold": 0.2,
+  "iouThreshold": 0.5,
+  "hardwareGpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "pythonVersion": "3.12.13",
+  "torchVersion": "2.6.0+cu124",
+  "ultralyticsVersion": "8.4.265",
+  "sahiVersion": "0.20.1",
+  "numImages": 101,
+  "numPositiveImages": 101,
+  "numEmptyImages": 0,
+  "numGroundTruthBoxes": 337,
+  "precision": 0.5116279069767442,
+  "recall": 0.456973293768546,
+  "f1Score": 0.4827586206896552,
+  "map50": 0.33139998353297473,
+  "map50_95": 0.05494364859602998,
+  "falsePositivesPerImage": 1.4554455445544554,
+  "avgFps": 3.315587662565416,
+  "meanTotalMs": 301.6056584147909,
+  "peakVramMb": 620.66552734375,
+  "recallByScalePx": {
+    "<15px": 0.0,
+    "15-25px": 0.0,
+    "25-40px": 0.3055555555555556,
+    ">40px": 0.4750830564784053
+  },
+  "bootstrapCi95": {
+    "precision": {
+      "mean": 0.5100201683430512,
+      "ciLow": 0.45762434917469813,
+      "ciHigh": 0.5681453962703962
+    },
+    "recall": {
+      "mean": 0.4564479660385329,
+      "ciLow": 0.40595020586721564,
+      "ciHigh": 0.5094973759458801
+    },
+    "f1Score": {
+      "mean": 0.481529212713359,
+      "ciLow": 0.4325633137149992,
+      "ciHigh": 0.53418912144379
+    },
+    "falsePositivesPerImage": {
+      "mean": 1.4627425742574258,
+      "ciLow": 1.187871287128713,
+      "ciHigh": 1.811881188118812
+    }
+  },
+  "meanTiming": {
+    "ioDecodeMs": 0.0,
+    "slicingMs": 0.06679801868579101,
+    "gpuForwardMs": 301.48559604024535,
+    "nmsMergeMs": 0.05326435585981143,
+    "totalMs": 301.6056584147909
+  },
+  "notes": "P1+P2+P3 official test: 960px nadir + GreedyNMM + FP16 batch=12"
+}
